@@ -43,7 +43,7 @@ t_ping_opt default_opt()
 	return (t_ping_opt){
 		.flood = 0,
 		.interval = 1.0,
-		.linger = 1.0,
+		.linger = 10.0,
 		.ttl = 0,
 		.tos = 0,
 		.count = MAX_COUNT,

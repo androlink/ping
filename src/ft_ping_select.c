@@ -75,6 +75,8 @@ int ft_ping_select(t_ping *ping, struct sockaddr_in *target, t_ping_opt *opt, t_
 			goto error;
 		}
 		else if (select_ret == 0) {
+			if (stats->tx >= opt->count)
+				break;
 			if (ping_send(ping, target, opt, stats) == -1)
 				goto error;
 			last_send = getftime();
@@ -96,6 +98,7 @@ int ft_ping_select(t_ping *ping, struct sockaddr_in *target, t_ping_opt *opt, t_
 				select_timeout = tv_from_double(rest);
 			}
 		}
+
 		if (stats->tx >= opt->count)
 			break;
 	}
